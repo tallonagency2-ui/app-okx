@@ -1,0 +1,393 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+    <title>Nạp USDT - Demo</title>
+
+    <link rel="stylesheet" href="../css/qr.css">
+
+    
+<link rel="manifest" href="../manifest.json">
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<meta
+    name="apple-mobile-web-app-capable"
+    content="yes">
+
+<meta
+    name="apple-mobile-web-app-title"
+    content="Crypto Demo">
+
+<meta
+    property="og:title"
+    content="Crypto Demo — Bài tập mô phỏng">
+
+<meta
+    property="og:description"
+    content="Giao diện mô phỏng phục vụ học tập, không thực hiện giao dịch thật.">
+
+<meta
+    property="og:image"
+    content="../img/demo-logo.png">
+
+<link
+    rel="apple-touch-icon"
+    sizes="180x180"
+    href="../img/demo-logo.png">
+
+<link
+    rel="icon"
+    href="../img/demo-logo.png">
+
+</head>
+
+<body>
+
+    <main class="phone">
+
+        <!-- THANH ĐIỀU HƯỚNG -->
+        <header class="qr-header">
+
+            <a
+                href="./inter.html"
+                class="back-button"
+                aria-label="Quay lại">
+
+                <svg viewBox="0 0 24 24">
+
+                    <path d="M15 4L7 12L15 20"/>
+
+                </svg>
+
+            </a>
+
+            <button
+                class="more-button"
+                id="moreButton"
+                aria-label="Tùy chọn">
+
+                <svg viewBox="0 0 24 24">
+
+                    <circle cx="4" cy="12" r="2"/>
+
+                    <circle cx="12" cy="12" r="2"/>
+
+                    <circle cx="20" cy="12" r="2"/>
+
+                </svg>
+
+            </button>
+
+        </header>
+
+
+        <!-- TIÊU ĐỀ VÀ MÃ QR -->
+        <section class="qr-section">
+
+            <h1>Nạp USDT</h1>
+
+            <div class="qr-frame">
+
+                <div class="qr-image">
+
+                    <img
+                        src="../img/okx-logo.png"
+                        alt="Mã QR thử nghiệm">
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ĐỊA CHỈ VÍ -->
+        <section class="address-section">
+
+            <button class="address-label" id="addressInfo">
+
+                Địa chỉ
+
+                <span class="small-arrow"></span>
+
+            </button>
+
+            <div class="address-row">
+
+                <p class="wallet-address" id="walletAddress">
+
+                    TFqmbkZQXxVSzp7uDB8KtiiwgEwSFneWeU
+
+                </p>
+
+                <button
+                    class="copy-button"
+                    id="copyAddress"
+                    aria-label="Sao chép địa chỉ mẫu">
+
+                    <svg viewBox="0 0 24 24">
+
+                        <rect
+                            x="8"
+                            y="8"
+                            width="12"
+                            height="12"/>
+
+                        <path d="M16 8V4H4V16H8"/>
+
+                    </svg>
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- THÔNG TIN NẠP -->
+        <section class="deposit-information">
+
+            <!-- Mạng lưới -->
+            <div class="information-row">
+
+                <span class="information-label">
+                    Mạng
+                </span>
+
+                <a
+                    href="./inter.html"
+                    class="information-value">
+
+                    <div class="network-logo">
+
+                        <img src="../img/trx.png" alt="Tron">
+
+                    </div>
+
+                    <span>Tron (TRC20)</span>
+
+                    <span class="down-arrow"></span>
+
+                </a>
+
+            </div>
+
+
+            <!-- Tài khoản nạp vào -->
+            <div class="information-row">
+
+                <span class="information-label">
+
+                    Tài khoản nạp vào
+
+                </span>
+
+                <button
+                    class="information-value"
+                    id="accountButton">
+
+                    <span id="accountName">
+                        Tài khoản giao dịch
+                    </span>
+
+                    <span class="down-arrow"></span>
+
+                </button>
+
+            </div>
+
+
+            <!-- Tiền nạp tối thiểu -->
+            <div class="information-row">
+
+                <div class="information-label">
+
+                    <span>Tiền nạp tối thiểu</span>
+
+                    <button
+                        class="info-button"
+                        data-info="minimum"
+                        aria-label="Thông tin tiền nạp tối thiểu">
+
+                        ⓘ
+
+                    </button>
+
+                </div>
+
+                <span class="information-value">
+                    1 USDT
+                </span>
+
+            </div>
+
+
+            <!-- Thời gian nhận tiền -->
+            <div class="information-row">
+
+                <div class="information-label">
+
+                    <span>Thời gian nhận tiền</span>
+
+                    <button
+                        class="info-button"
+                        data-info="arrival"
+                        aria-label="Thông tin thời gian nhận">
+
+                        ⓘ
+
+                    </button>
+
+                </div>
+
+                <span class="information-value">
+                    ~ 1 phút
+                </span>
+
+            </div>
+
+
+            <!-- Thời gian có thể rút -->
+            <div class="information-row">
+
+                <div class="information-label">
+
+                    <span>Thời gian có thể rút</span>
+
+                    <button
+                        class="info-button"
+                        data-info="withdraw"
+                        aria-label="Thông tin thời gian rút">
+
+                        ⓘ
+
+                    </button>
+
+                </div>
+
+                <span class="information-value">
+                    ~ 2 phút
+                </span>
+
+            </div>
+
+
+            <!-- Hợp đồng token -->
+            <div class="information-row">
+
+                <span class="information-label">
+                    Hợp đồng token
+                </span>
+
+                <button
+                    class="information-value"
+                    id="contractButton">
+
+                    <span>***gjLj6t</span>
+
+                    <span class="small-arrow"></span>
+
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- LỚP NỀN TỐI -->
+    <div
+        class="sheet-overlay"
+        id="sheetOverlay">
+    </div>
+
+
+    <!-- BOTTOM SHEET CHỌN TÀI KHOẢN -->
+    <section
+        class="account-sheet"
+        id="accountSheet"
+        role="dialog"
+        aria-label="Tài khoản nạp vào"
+        aria-modal="true"
+        aria-hidden="true"
+        inert>
+
+        <div class="sheet-handle">
+
+            <span></span>
+
+        </div>
+
+        <h2>Tài khoản nạp vào</h2>
+
+        <button
+            class="account-option"
+            data-account="Tài khoản funding">
+
+            <span>Tài khoản funding</span>
+
+            <span class="account-check"></span>
+
+        </button>
+
+        <button
+            class="account-option selected"
+            data-account="Tài khoản giao dịch">
+
+            <span>Tài khoản giao dịch</span>
+
+            <span class="account-check"></span>
+
+        </button>
+
+    </section>
+
+
+    <!-- THÔNG BÁO TOAST -->
+    <div
+        class="copy-toast"
+        id="copyToast"
+        role="status"
+        aria-live="polite">
+
+        Đã sao chép
+
+    </div>
+
+
+    <!-- MODAL THÔNG TIN -->
+    <dialog class="qr-modal" id="qrModal">
+
+        <form method="dialog">
+
+            <h2 id="modalTitle"></h2>
+
+            <p id="modalMessage"></p>
+
+            <button type="submit">
+
+                Đóng
+
+            </button>
+
+        </form>
+
+    </dialog>
+
+
+    <script src="../js/qr.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,466 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+    <title>Chọn mạng - OKX Demo</title>
+
+    <link rel="stylesheet" href="../css/inter.css">
+
+    <!-- Logo website -->
+   <meta charset="UTF-8">
+<link rel="manifest" href="../manifest.json">
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<meta
+    name="apple-mobile-web-app-capable"
+    content="yes">
+
+<meta
+    name="apple-mobile-web-app-title"
+    content="Crypto Demo">
+
+<meta
+    property="og:title"
+    content="Crypto Demo — Bài tập mô phỏng">
+
+<meta
+    property="og:description"
+    content="Giao diện mô phỏng phục vụ học tập, không thực hiện giao dịch thật.">
+
+<meta
+    property="og:image"
+    content="../img/demo-logo.png">
+
+<link
+    rel="apple-touch-icon"
+    sizes="180x180"
+    href="../img/demo-logo.png">
+
+<link
+    rel="icon"
+    href="../img/demo-logo.png">
+
+</head>
+
+<body>
+
+    <main class="phone">
+
+        <!-- THANH TIÊU ĐỀ -->
+        <header class="network-header">
+
+            <a
+                href="./coin.html"
+                class="back-button"
+                aria-label="Quay lại">
+
+                <svg viewBox="0 0 24 24">
+
+                    <path d="M15 4L7 12L15 20"/>
+
+                </svg>
+
+            </a>
+
+            <h1>Chọn mạng</h1>
+
+        </header>
+
+        <section class="network-notice">
+
+            <div class="notice-icon">
+
+                <svg viewBox="0 0 24 24">
+
+                    <circle
+                        cx="12"
+                        cy="12"
+                        r="11"
+                        fill="currentColor"/>
+
+                    <path
+                        d="M12 11V17"
+                        stroke="white"
+                        stroke-width="2"
+                        stroke-linecap="round"/>
+
+                    <circle
+                        cx="12"
+                        cy="7"
+                        r="1.2"
+                        fill="white"/>
+
+                </svg>
+
+            </div>
+
+            <div class="notice-content">
+
+                <h2>
+                    Không rõ nên chọn mạng lưới nào?
+                </h2>
+
+                <p>
+                    Đảm bảo chọn đúng mạng lưới theo nền tảng
+                    hoặc ví bạn dùng để rút tiền.
+                </p>
+
+                <button
+                    class="learn-more"
+                    id="learnMore"
+                    type="button">
+
+                    Tìm hiểu thêm
+
+                    <svg viewBox="0 0 24 24">
+
+                        <path d="M4 12H20M14 6L20 12L14 18"/>
+
+                    </svg>
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- TIÊU ĐỀ DANH SÁCH MẠNG -->
+        <div class="network-label">
+
+            <span>Mạng lưới</span>
+
+            <span>Thời gian đến/Nạp tối thiểu</span>
+
+        </div>
+
+        <section class="network-list">
+
+            <button
+                class="network-item"
+                type="button"
+                data-network="X Layer (USDT&amp;USDT0)">
+
+                <div class="network-icon">
+
+                    <img
+                        src="../img/okb.png"
+                        alt="X Layer">
+
+                </div>
+
+                <div class="network-name">
+
+                    <h3>X Layer (USDT&amp;USDT0)</h3>
+
+                </div>
+
+                <div class="network-detail">
+
+                    <strong>~ 1 phút</strong>
+
+                    <span>0,01 USDT</span>
+
+                </div>
+
+            </button>
+
+
+            <!-- ETHEREUM -->
+            <button
+                class="network-item"
+                type="button"
+                data-network="Ethereum (ERC20)">
+
+                <div class="network-icon">
+
+                    <img
+                        src="../img/eth.png"
+                        alt="Ethereum">
+
+                </div>
+
+                <div class="network-name">
+
+                    <h3>Ethereum (ERC20)</h3>
+
+                </div>
+
+                <div class="network-detail">
+
+                    <strong>~ 7 phút</strong>
+
+                    <span>0,01 USDT</span>
+
+                </div>
+
+            </button>
+
+
+            <!-- TRON -->
+          <a
+    href="./qr.html"
+    class="network-item"
+    id="openTron">
+
+    <div class="network-icon">
+
+        <img
+            src="../img/trx.png"
+            alt="Tron">
+
+    </div>
+
+    <div class="network-name">
+
+        <h3>Tron (TRC20)</h3>
+
+    </div>
+
+    <div class="network-detail">
+
+        <strong>~ 1 phút</strong>
+
+        <span>1 USDT</span>
+
+    </div>
+
+</a>
+
+            <!-- APTOS -->
+            <button
+                class="network-item"
+                type="button"
+                data-network="Aptos">
+
+                <div class="network-icon">
+
+                    <img
+                        src="../img/aptos.png"
+                        alt="Aptos">
+
+                </div>
+
+                <div class="network-name">
+
+                    <h3>Aptos</h3>
+
+                </div>
+
+                <div class="network-detail">
+
+                    <strong>~ 1 phút</strong>
+
+                    <span>0,01 USDT</span>
+
+                </div>
+
+            </button>
+
+
+            <!-- ARBITRUM ONE -->
+            <button
+                class="network-item"
+                type="button"
+                data-network="Arbitrum One (USDT0)">
+
+                <div class="network-icon">
+
+                    <img
+                        src="../img/arbitrum.png"
+                        alt="Arbitrum">
+
+                </div>
+
+                <div class="network-name">
+
+                    <h3>Arbitrum One (USDT0)</h3>
+
+                </div>
+
+                <div class="network-detail">
+
+                    <strong>~ 19 phút</strong>
+
+                    <span>0,01 USDT</span>
+
+                </div>
+
+            </button>
+
+
+            <!-- AVALANCHE -->
+            <button
+                class="network-item"
+                type="button"
+                data-network="Avalanche C-Chain">
+
+                <div class="network-icon">
+
+                    <img
+                        src="../img/avax.png"
+                        alt="Avalanche">
+
+                </div>
+
+                <div class="network-name">
+
+                    <h3>Avalanche C-Chain</h3>
+
+                </div>
+
+                <div class="network-detail">
+
+                    <strong>~ 1 phút</strong>
+
+                    <span>0,01 USDT</span>
+
+                </div>
+
+            </button>
+
+
+            <!-- BERACHAIN -->
+            <button
+                class="network-item"
+                type="button"
+                data-network="Berachain (USDT0)">
+
+                <div class="network-icon">
+
+                    <img
+                        src="../img/berachain.png"
+                        alt="Berachain">
+
+                </div>
+
+                <div class="network-name">
+
+                    <h3>Berachain (USDT0)</h3>
+
+                </div>
+
+                <div class="network-detail">
+
+                    <strong>~ 1 phút</strong>
+
+                    <span>0,01 USDT</span>
+
+                </div>
+
+            </button>
+
+
+            <!-- MONAD -->
+            <button
+                class="network-item"
+                type="button"
+                data-network="Monad (USDT0)">
+
+                <div class="network-icon">
+
+                    <img
+                        src="../img/monad.png"
+                        alt="Monad">
+
+                </div>
+
+                <div class="network-name">
+
+                    <h3>Monad (USDT0)</h3>
+
+                </div>
+
+                <div class="network-detail">
+
+                    <strong>~ 1 phút</strong>
+
+                    <span>0,01 USDT</span>
+
+                </div>
+
+            </button>
+
+
+            <!-- OPTIMISM -->
+            <button
+                class="network-item"
+                type="button"
+                data-network="Optimism (USDT&amp;USDT0)">
+
+                <div class="network-icon">
+
+                    <img
+                        src="../img/optimism.png"
+                        alt="Optimism">
+
+                </div>
+
+                <div class="network-name">
+
+                    <h3>Optimism (USDT&amp;USDT0)</h3>
+
+                </div>
+
+                <div class="network-detail">
+
+                    <strong>~ 23 phút</strong>
+
+                    <span>0,01 USDT</span>
+
+                </div>
+
+            </button>
+
+
+            <!-- PLASMA -->
+            <button
+                class="network-item"
+                type="button"
+                data-network="Plasma (USDT0)">
+
+                <div class="network-icon">
+
+                    <img
+                        src="../img/plasma.png"
+                        alt="Plasma">
+
+                </div>
+
+                <div class="network-name">
+
+                    <h3>Plasma (USDT0)</h3>
+
+                </div>
+
+                <div class="network-detail">
+
+                    <strong>~ 1 phút</strong>
+
+                    <span>0,01 USDT</span>
+
+                </div>
+
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <!-- LIÊN KẾT JAVASCRIPT -->
+    <script src="../js/inter.js"></script>
+
+</body>
+
+</html>
