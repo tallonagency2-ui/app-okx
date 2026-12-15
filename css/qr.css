@@ -1,0 +1,730 @@
+
+/* ========================================
+   THÔNG SỐ GIAO DIỆN
+======================================== */
+
+:root {
+    --phone-width: 430px;
+    --page-padding: 24px;
+
+    --header-height: 56px;
+
+    --title-size: 25px;
+
+    --qr-size: 196px;
+    --qr-padding: 8px;
+    --qr-radius: 18px;
+
+    --address-size: 18px;
+    --copy-button-size: 40px;
+
+    --network-logo-size: 15px;
+    --network-logo-scale: 1;
+
+    --row-height: 53px;
+    --label-size: 16px;
+    --value-size: 16px;
+
+    --text-color: #111111;
+    --muted-color: #666666;
+    --soft-color: #f2f2f2;
+}
+
+
+/* ========================================
+   RESET CSS
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+
+    background: #eeeeee;
+    color: var(--text-color);
+
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Helvetica Neue",
+        Arial,
+        sans-serif;
+
+    -webkit-text-size-adjust: 100%;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+
+    border: none;
+    background: transparent;
+
+    cursor: pointer;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img,
+svg {
+    display: block;
+}
+
+
+/* ========================================
+   KHUNG ĐIỆN THOẠI
+======================================== */
+
+.phone {
+    width: 100%;
+    max-width: var(--phone-width);
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    margin: 0 auto;
+
+    padding: 0 var(--page-padding);
+
+    padding-top: max(
+        12px,
+        env(safe-area-inset-top, 0px)
+    );
+
+    padding-bottom: calc(
+        24px + env(safe-area-inset-bottom, 0px)
+    );
+
+    background: #ffffff;
+}
+
+
+/* ========================================
+   THANH ĐIỀU HƯỚNG
+======================================== */
+
+.qr-header {
+    width: 100%;
+    height: var(--header-height);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.back-button,
+.more-button {
+    width: 30px;
+    height: 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+}
+
+.back-button {
+    justify-content: flex-start;
+}
+
+.back-button svg {
+    width: 20px;
+    height: 20px;
+
+    fill: none;
+    stroke: #000000;
+    stroke-width: 1.8;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.more-button svg {
+    width: 24px;
+    height: 24px;
+
+    fill: #000000;
+}
+
+.demo-label {
+    font-size: 11px;
+    font-weight: 600;
+
+    color: #777777;
+
+    text-align: center;
+}
+
+
+/* ========================================
+   TIÊU ĐỀ VÀ MÃ QR
+======================================== */
+
+.qr-section {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding-top: 16px;
+    padding-bottom: 27px;
+}
+
+.qr-section h1 {
+   font-size: 22px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #000000;
+    margin-bottom: 23px;
+}
+
+
+/* Khung bên ngoài QR */
+.qr-frame {
+    width: var(--qr-size);
+    height: var(--qr-size);
+
+    max-width: 100%;
+
+    padding: var(--qr-padding);
+
+    border-radius: var(--qr-radius);
+
+    background: #f2f2f2;
+
+    flex-shrink: 0;
+}
+
+
+/* Khung chứa ảnh QR */
+.qr-image {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    border-radius: 13px;
+
+    background: #ffffff;
+
+    overflow: hidden;
+}
+
+
+/* Hình ảnh QR */
+.qr-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+.qr-caption {
+    margin-top: 12px;
+
+    font-size: 11px;
+
+    color: #777777;
+
+    text-align: center;
+}
+
+
+/* ========================================
+   ĐỊA CHỈ VÍ
+======================================== */
+
+.address-section {
+    width: 100%;
+
+    padding-top: 6px;
+    padding-bottom: 20px;
+
+    border-bottom: 1px solid #eeeeee;
+}
+
+
+/* Tiêu đề địa chỉ */
+.address-label {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 12px;
+
+    font-size: 14px;
+
+    color: #999999;
+}
+
+
+/* Khung địa chỉ và nút copy */
+.address-row {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    width: 100%;
+}
+
+
+/* Nội dung địa chỉ */
+.wallet-address {
+    flex: 1;
+
+    min-width: 0;
+
+    font-size: var(--address-size);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+
+    color: #000000;
+}
+
+
+/* Nút sao chép */
+.copy-button {
+    width: var(--copy-button-size);
+    height: var(--copy-button-size);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: var(--soft-color);
+
+    flex-shrink: 0;
+    margin-top: -18px;
+}
+
+.copy-button svg {
+    width: 18px;
+    height: 18px;
+
+    fill: none;
+    stroke: #000000;
+    stroke-width: 1.8;
+}
+
+.copy-button:active {
+    background: #dddddd;
+}
+
+
+/* ========================================
+   DANH SÁCH THÔNG TIN
+======================================== */
+
+.deposit-information {
+    width: 100%;
+
+    padding-top: 4px;
+}
+
+
+/* Từng dòng */
+.information-row {
+    width: 100%;
+
+    min-height: var(--row-height);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 10px 0;
+}
+
+
+/* Tiêu đề bên trái */
+.information-label {
+    display: flex;
+    align-items: center;
+
+    gap: 5px;
+
+    font-size: var(--label-size);
+    font-weight: 500;
+
+    line-height: 1.35;
+
+    color: #000000;
+}
+
+
+/* Giá trị bên phải */
+.information-value {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 6px;
+
+    min-width: 0;
+
+    font-size: var(--value-size);
+    font-weight: 400;
+
+    line-height: 1.35;
+
+    color: var(--muted-color);
+
+    text-align: right;
+}
+
+
+/* ========================================
+   LOGO MẠNG TRON
+======================================== */
+
+.network-logo {
+    width: var(--network-logo-size);
+    height: var(--network-logo-size);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+}
+
+.network-logo img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    transform: scale(var(--network-logo-scale));
+}
+
+
+/* ========================================
+   CÁC BIỂU TƯỢNG MŨI TÊN
+======================================== */
+
+.small-arrow {
+    display: block;
+
+    width: 6px;
+    height: 6px;
+
+    border-top: 1.5px solid currentColor;
+    border-right: 1.5px solid currentColor;
+
+    transform: rotate(45deg);
+
+    flex-shrink: 0;
+
+    margin-right: 4px;
+}
+
+.down-arrow {
+    display: block;
+
+    width: 6px;
+    height: 6px;
+
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+
+    transform: rotate(45deg);
+
+    margin-left: 3px;
+    margin-right: 4px;
+    margin-top: -3px;
+
+    flex-shrink: 0;
+}
+
+
+/* Icon thông tin */
+.info-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 14px;
+
+    color: #666666;
+
+    flex-shrink: 0;
+}
+
+
+/* ========================================
+   LỚP NỀN BOTTOM SHEET
+======================================== */
+
+.sheet-overlay {
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.4);
+
+    opacity: 0;
+    visibility: hidden;
+
+    pointer-events: none;
+
+    transition: opacity 0.3s ease,
+                visibility 0.3s ease;
+
+    z-index: 9998;
+}
+
+.sheet-overlay.active {
+    opacity: 1;
+    visibility: visible;
+
+    pointer-events: auto;
+}
+
+
+/* ========================================
+   BOTTOM SHEET CHỌN TÀI KHOẢN
+======================================== */
+
+.account-sheet {
+    position: fixed;
+
+    left: 50%;
+    bottom: 0;
+
+    width: 100%;
+    max-width: var(--phone-width);
+
+    padding: 0 24px 30px;
+
+    padding-bottom: calc(
+        30px + env(safe-area-inset-bottom, 0px)
+    );
+
+    background: #ffffff;
+
+    border-radius: 20px 20px 0 0;
+
+    transform: translate(-50%, 100%);
+
+    visibility: hidden;
+
+    transition: transform 0.35s ease,
+                visibility 0.35s ease;
+
+    z-index: 9999;
+}
+
+.account-sheet.active {
+    transform: translate(-50%, 0);
+
+    visibility: visible;
+}
+
+.sheet-handle {
+    height: 25px;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+    padding-top: 6px;
+}
+
+.sheet-handle span {
+    width: 30px;
+    height: 3px;
+
+    border-radius: 10px;
+
+    background: #d5d5d5;
+}
+
+.account-sheet h2 {
+    font-size: 20px;
+    font-weight: 600;
+
+    margin: 10px 0 20px;
+}
+
+.account-option {
+    width: 100%;
+    min-height: 56px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    font-size: 16px;
+
+    text-align: left;
+}
+
+.account-check {
+    width: 20px;
+    height: 20px;
+
+    border: 1px solid #cccccc;
+
+    border-radius: 50%;
+}
+
+.account-option.selected .account-check {
+    border: 6px solid #286b17;
+}
+
+body.sheet-open {
+    overflow: hidden;
+}
+
+
+/* ========================================
+   TOAST THÔNG BÁO
+======================================== */
+
+.copy-toast {
+    position: fixed;
+
+    left: 50%;
+    bottom: 100px;
+
+    max-width: 90%;
+
+    padding: 12px 20px;
+
+    border-radius: 10px;
+
+    background: rgba(0, 0, 0, 0.85);
+
+    color: #ffffff;
+
+    font-size: 13px;
+
+    text-align: center;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translate(-50%, 15px);
+
+    transition: 0.25s ease;
+
+    pointer-events: none;
+
+    z-index: 10000;
+}
+
+.copy-toast.active {
+    opacity: 1;
+    visibility: visible;
+
+    transform: translate(-50%, 0);
+}
+
+
+/* ========================================
+   MODAL THÔNG TIN
+======================================== */
+
+.qr-modal {
+    width: calc(100% - 48px);
+    max-width: 360px;
+
+    margin: auto;
+    padding: 24px;
+
+    border: none;
+    border-radius: 18px;
+
+    background: #ffffff;
+}
+
+.qr-modal::backdrop {
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.qr-modal h2 {
+    font-size: 19px;
+    font-weight: 600;
+
+    margin-bottom: 12px;
+}
+
+.qr-modal p {
+    font-size: 14px;
+    line-height: 1.5;
+
+    color: #666666;
+}
+
+.qr-modal button {
+    width: 100%;
+    height: 44px;
+
+    margin-top: 22px;
+
+    border-radius: 30px;
+
+    background: #111111;
+
+    color: #ffffff;
+}
+
+
+/* ========================================
+   RESPONSIVE IPHONE 14 PRO MAX
+======================================== */
+
+@media screen and (max-width: 430px) {
+
+    html,
+    body {
+        background: #ffffff;
+    }
+
+    .phone {
+        max-width: 100%;
+    }
+
+}
+
+
+/* ========================================
+   RESPONSIVE ĐIỆN THOẠI NHỎ
+======================================== */
+
+@media screen and (max-width: 390px) {
+
+    :root {
+        --page-padding: 20px;
+
+        --qr-size: 180px;
+
+        --title-size: 23px;
+        --address-size: 16px;
+
+        --label-size: 14px;
+        --value-size: 14px;
+
+        --row-height: 50px;
+    }
+
+}

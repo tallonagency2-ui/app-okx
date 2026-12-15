@@ -1,0 +1,648 @@
+
+/* ========================================
+   THÔNG SỐ GIAO DIỆN
+======================================== */
+
+:root {
+    --phone-width: 430px;
+    --page-padding: 23px;
+
+    --header-height: 55px;
+
+    --logo-size: 40px;
+    --logo-scale: 1;
+
+    --summary-title-size: 24px;
+    --summary-price-size: 16px;
+
+    --status-icon-size: 32px;
+    --status-text-size: 16px;
+
+    --detail-label-size: 16px;
+    --detail-value-size: 15px;
+    --detail-row-height: 49px;
+
+    --copy-icon-size: 15px;
+
+    --button-height: 47px;
+    --button-font-size: 14px;
+
+    --green: #286b17;
+    --success: #2dbd71;
+    --text-color: #111111;
+    --muted-color: #666666;
+}
+
+
+/* ========================================
+   RESET CSS
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+
+    background: #eeeeee;
+    color: var(--text-color);
+
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Helvetica Neue",
+        Arial,
+        sans-serif;
+
+    -webkit-text-size-adjust: 100%;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+
+    border: none;
+    background: transparent;
+
+    cursor: pointer;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+svg,
+img {
+    display: block;
+}
+
+
+/* ========================================
+   KHUNG ĐIỆN THOẠI
+======================================== */
+
+.phone {
+    width: 100%;
+    max-width: var(--phone-width);
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    margin: 0 auto;
+
+    display: flex;
+    flex-direction: column;
+
+    padding-top: max(
+        12px,
+        env(safe-area-inset-top, 0px)
+    );
+
+    background: #ffffff;
+}
+
+
+/* ========================================
+   THANH ĐIỀU HƯỚNG
+======================================== */
+
+.detail-header {
+    position: relative;
+
+    width: 100%;
+    height: var(--header-height);
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 var(--page-padding);
+
+    flex-shrink: 0;
+}
+
+.back-button {
+    width: 32px;
+    height: 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.back-button svg {
+    width: 20px;
+    height: 20px;
+
+    fill: none;
+    stroke: #000000;
+    stroke-width: 1.8;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.demo-label {
+    flex: 1;
+
+    padding-right: 32px;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    text-align: center;
+
+    color: #777777;
+}
+
+
+/* ========================================
+   TỔNG QUAN SỐ TIỀN RÚT
+======================================== */
+
+.withdraw-summary {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 8px var(--page-padding) 35px;
+}
+
+
+/* Logo USDT */
+.withdraw-logo {
+    width: var(--logo-size);
+    height: var(--logo-size);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    margin-bottom: 10px;
+}
+
+.withdraw-logo img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    transform: scale(var(--logo-scale));
+}
+
+
+/* Số tiền rút */
+.withdraw-summary h1 {
+    font-size: var(--summary-title-size);
+    font-weight: 700;
+
+    line-height: 1.3;
+    text-align: center;
+
+    color: #000000;
+}
+
+
+/* Giá trị USD */
+.withdraw-summary p {
+    margin-top: 4px;
+
+    font-size: var(--summary-price-size);
+    font-weight: 400;
+
+    color: var(--muted-color);
+}
+
+
+/* ========================================
+   TRẠNG THÁI GIAO DỊCH
+======================================== */
+
+.withdraw-status {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    padding: 8px var(--page-padding) 23px;
+
+    border-bottom: 1px solid #eeeeee;
+}
+
+.status-left {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    flex-shrink: 0;
+}
+
+.status-icon {
+    width: var(--status-icon-size);
+    height: var(--status-icon-size);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: var(--success);
+
+    flex-shrink: 0;
+}
+
+.status-icon svg {
+    width: 20px;
+    height: 20px;
+
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 1.8;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.status-left h2 {
+    font-size: var(--status-text-size);
+    font-weight: 500;
+}
+
+.status-text {
+    font-size: 14px;
+
+    text-align: right;
+
+    color: var(--muted-color);
+}
+
+
+/* ========================================
+   THÔNG TIN CHI TIẾT
+======================================== */
+
+.withdraw-information {
+    width: 100%;
+
+    padding: 22px var(--page-padding) 20px;
+}
+
+
+/* Từng dòng thông tin */
+.detail-row {
+    width: 100%;
+
+    min-height: var(--detail-row-height);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 14px;
+
+    padding: 10px 0;
+}
+
+
+/* Tiêu đề bên trái */
+.detail-label {
+    font-size: var(--detail-label-size);
+    font-weight: 500;
+
+    line-height: 1.4;
+
+    flex-shrink: 0;
+
+    color: #000000;
+}
+
+
+/* Giá trị bên phải */
+.detail-value {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 6px;
+
+    min-width: 0;
+
+    font-size: var(--detail-value-size);
+    font-weight: 400;
+
+    line-height: 1.4;
+    text-align: right;
+
+    color: var(--muted-color);
+}
+
+
+/* ========================================
+   ĐỊA CHỈ
+======================================== */
+
+.address-row {
+    align-items: flex-start;
+
+    min-height: 70px;
+
+    padding-top: 12px;
+    padding-bottom: 16px;
+}
+
+.address-row .detail-value {
+    max-width: 72%;
+}
+
+.address-text {
+    overflow-wrap: anywhere;
+
+    word-break: break-word;
+
+    text-align: right;
+}
+
+
+/* ========================================
+   BIỂU TƯỢNG SAO CHÉP
+======================================== */
+
+.copy-button {
+    width: 19px;
+    height: 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    color: #666666;
+}
+
+.copy-button svg {
+    width: var(--copy-icon-size);
+    height: var(--copy-icon-size);
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+}
+
+.copy-button:active {
+    opacity: 0.5;
+}
+
+
+/* ========================================
+   BIỂU TƯỢNG THÔNG TIN GIÁ
+======================================== */
+
+.price-label {
+    display: flex;
+    align-items: center;
+
+    gap: 5px;
+}
+
+.info-button {
+    width: 15px;
+    height: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #666666;
+}
+
+.info-button svg {
+    width: 14px;
+    height: 14px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+}
+
+
+/* ========================================
+   KHU VỰC NÚT PHÍA DƯỚI
+======================================== */
+
+.withdraw-footer {
+    width: 100%;
+
+    margin-top: auto;
+
+    padding: 35px var(--page-padding) 25px;
+
+    padding-bottom: calc(
+        25px + env(safe-area-inset-bottom, 0px)
+    );
+
+    background: #ffffff;
+}
+
+
+/* Nút blockchain explorer */
+.explorer-button {
+    width: 100%;
+    height: var(--button-height);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0 15px;
+
+    border-radius: 40px;
+
+    background: var(--green);
+
+    font-size: var(--button-font-size);
+    font-weight: 600;
+
+    color: #ffffff;
+
+    transition: opacity 0.2s ease;
+}
+
+.explorer-button:active {
+    opacity: 0.8;
+}
+
+
+/* Nút hỗ trợ */
+.support-button {
+    width: 100%;
+
+    min-height: 42px;
+
+    margin-top: 4px;
+
+    font-size: 16px;
+    font-weight: 400;
+
+    text-align: center;
+
+    color: #000000;
+}
+
+
+/* ========================================
+   THÔNG BÁO SAO CHÉP
+======================================== */
+
+.copy-toast {
+    position: fixed;
+
+    left: 50%;
+    bottom: 120px;
+
+    padding: 11px 20px;
+
+    border-radius: 10px;
+
+    background: rgba(0, 0, 0, 0.85);
+
+    font-size: 13px;
+
+    color: #ffffff;
+
+    white-space: nowrap;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translate(-50%, 15px);
+
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s ease,
+        visibility 0.25s ease;
+
+    z-index: 9999;
+
+    pointer-events: none;
+}
+
+.copy-toast.active {
+    opacity: 1;
+    visibility: visible;
+
+    transform: translate(-50%, 0);
+}
+
+
+/* ========================================
+   MODAL
+======================================== */
+
+.detail-modal {
+    width: calc(100% - 48px);
+    max-width: 360px;
+
+    margin: auto;
+    padding: 24px;
+
+    border: none;
+    border-radius: 18px;
+
+    background: #ffffff;
+
+    color: #111111;
+}
+
+.detail-modal::backdrop {
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.detail-modal h2 {
+    margin-bottom: 12px;
+
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.detail-modal p {
+    font-size: 14px;
+    line-height: 1.5;
+
+    color: #666666;
+}
+
+.detail-modal button {
+    width: 100%;
+    height: 44px;
+
+    margin-top: 22px;
+
+    border-radius: 30px;
+
+    background: #111111;
+
+    color: #ffffff;
+}
+
+
+/* ========================================
+   RESPONSIVE IPHONE 14 PRO MAX
+======================================== */
+
+@media screen and (max-width: 430px) {
+
+    html,
+    body {
+        background: #ffffff;
+    }
+
+    .phone {
+        max-width: 100%;
+    }
+
+}
+
+
+/* ========================================
+   RESPONSIVE ĐIỆN THOẠI NHỎ
+======================================== */
+
+@media screen and (max-width: 390px) {
+
+    :root {
+        --page-padding: 20px;
+
+        --summary-title-size: 22px;
+
+        --detail-label-size: 14px;
+        --detail-value-size: 13px;
+
+        --detail-row-height: 46px;
+
+        --status-text-size: 15px;
+    }
+
+    .detail-row {
+        gap: 10px;
+    }
+
+    .support-button {
+        font-size: 14px;
+    }
+
+}
