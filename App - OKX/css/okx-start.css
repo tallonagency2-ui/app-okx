@@ -1,0 +1,169 @@
+:root {
+    --phone-width: 440px;
+
+    --logo-size: 52px;
+
+    --logo-scale: 1.00;
+
+    --logo-position-x: 50%;
+
+    --logo-position-y: 50%;
+}
+
+
+/* RESET */
+
+* {
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+}
+
+
+html,
+body {
+    width: 100%;
+
+    height: 100%;
+
+    background: #000000;
+
+    overflow: hidden;
+
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        Arial,
+        sans-serif;
+}
+
+
+/* KHUNG MÀN HÌNH */
+
+.okx-start-phone {
+    position: relative;
+
+    width: 100%;
+
+    max-width: var(--phone-width);
+
+    height: 100vh;
+
+    height: 100dvh;
+
+    margin: 0 auto;
+
+    background: #000000;
+
+    overflow: hidden;
+}
+
+
+/* VỊ TRÍ LOGO */
+
+.okx-splash-content {
+    position: absolute;
+
+    top: var(--logo-position-y);
+
+    left: var(--logo-position-x);
+
+    transform: translate(-50%, -50%);
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+
+/* KHUNG LOGO */
+
+.okx-logo-box {
+    width: var(--logo-size);
+
+    height: var(--logo-size);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+
+/* CHỈNH RIÊNG ẢNH LOGO */
+
+.okx-start-logo {
+      width: 243%;
+    height: 261%;
+    object-fit: contain;
+    transform-origin: center;
+    transform: translate(0px, 0px) scale(var(--logo-scale));
+}
+
+
+/* NHẬN DIỆN DEMO */
+
+.demo-label {
+    position: absolute;
+
+    top: calc(100% + 20px);
+
+    color: #ffffff;
+
+    font-size: 12px;
+
+    letter-spacing: 2px;
+
+    white-space: nowrap;
+}
+
+
+/* RESPONSIVE IPHONE */
+
+@media screen and (max-width: 440px) {
+
+    .okx-start-phone {
+        max-width: none;
+    }
+
+}
+/* ========================================
+   HIỆU ỨNG CHUYỂN TRANG
+======================================== */
+
+.okx-start-phone.splash-exit .okx-splash-content {
+    animation: okx-splash-exit 0.35s ease both;
+}
+
+
+@keyframes okx-splash-exit {
+
+    from {
+        opacity: 1;
+
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    to {
+        opacity: 0;
+
+        transform: translate(-50%, -50%) scale(0.96);
+    }
+
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    .okx-start-phone.splash-exit .okx-splash-content {
+        animation: none;
+    }
+
+}

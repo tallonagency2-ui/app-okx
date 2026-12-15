@@ -1,0 +1,750 @@
+
+/* ========================================
+   THÔNG SỐ GIAO DIỆN
+======================================== */
+
+:root {
+    --phone-width: 430px;
+
+    --page-padding: 23px;
+
+    --header-height: 56px;
+
+    --header-title-size: 19px;
+
+    --network-icon-size: 29px;
+
+    --network-icon-scale: 1;
+
+    --network-row-height: 68px;
+
+    --network-gap: 12px;
+
+    --network-name-size: 16px;
+
+    --network-time-size: 16px;
+
+    --network-min-size: 12px;
+
+    --notice-title-size: 14px;
+
+    --notice-text-size: 13px;
+
+    --text-color: #111111;
+
+    --muted-color: #929292;
+
+    --background-color: #ffffff;
+}
+
+
+/* ========================================
+   RESET CSS
+======================================== */
+
+* {
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+}
+
+
+html,
+body {
+    width: 100%;
+
+    min-height: 100%;
+
+    background: #eeeeee;
+
+    color: var(--text-color);
+
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Helvetica Neue",
+        Arial,
+        sans-serif;
+
+    -webkit-text-size-adjust: 100%;
+}
+
+
+button {
+    font: inherit;
+
+    color: inherit;
+
+    border: none;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+a {
+    color: inherit;
+
+    text-decoration: none;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+img {
+    display: block;
+
+    max-width: 100%;
+}
+
+
+/* ========================================
+   KHUNG ĐIỆN THOẠI
+======================================== */
+
+.phone {
+    width: 100%;
+
+    max-width: var(--phone-width);
+
+    min-height: 100vh;
+
+    min-height: 100dvh;
+
+    margin: 0 auto;
+
+    padding-left: var(--page-padding);
+
+    padding-right: var(--page-padding);
+
+    padding-top: max(
+        12px,
+        env(safe-area-inset-top, 0px)
+    );
+
+    padding-bottom: calc(
+        16px + env(safe-area-inset-bottom, 0px)
+    );
+
+    background: var(--background-color);
+}
+
+
+/* ========================================
+   THANH TIÊU ĐỀ
+======================================== */
+
+.network-header {
+    position: relative;
+
+    width: 100%;
+
+    height: var(--header-height);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+
+.network-header h1 {
+    font-size: var(--header-title-size);
+
+    font-weight: 600;
+
+    line-height: 1.3;
+
+    color: #292929;
+}
+
+
+/* ========================================
+   NÚT QUAY LẠI
+======================================== */
+
+.back-button {
+    position: absolute;
+
+    left: -4px;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: 32px;
+
+    height: 44px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-start;
+}
+
+
+.back-button svg {
+    width: 20px;
+
+    height: 20px;
+
+    fill: none;
+
+    stroke: #000000;
+
+    stroke-width: 1.8;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+}
+
+
+/* ========================================
+   GHI CHÚ MÔ PHỎNG
+======================================== */
+
+.demo-label {
+    margin: 0 0 10px;
+
+    font-size: 11px;
+
+    line-height: 1.4;
+
+    text-align: center;
+
+    color: #777777;
+}
+
+
+/* ========================================
+   KHUNG THÔNG BÁO CHỌN MẠNG
+======================================== */
+
+.network-notice {
+    width: 100%;
+
+    min-height: 107px;
+
+    margin-top: 8px;
+
+        padding: 9px 14px 7px;
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 9px;
+
+    background: #f6f6f6;
+
+    border: 1px solid #dddddd;
+
+    border-radius: 8px;
+}
+
+
+/* ICON THÔNG BÁO */
+
+.notice-icon {
+    width: 14px;
+
+    height: 14px;
+
+    margin-top: 2px;
+
+    flex-shrink: 0;
+
+    color: #202020;
+}
+
+
+.notice-icon svg {
+    display: block;
+
+    width: 100%;
+
+    height: 100%;
+}
+
+
+/* NỘI DUNG THÔNG BÁO */
+
+.notice-content {
+    flex: 1;
+
+    min-width: 0;
+}
+
+
+.notice-content h2 {
+    font-size: var(--notice-title-size);
+
+    font-weight: 600;
+
+    line-height: 1.4;
+
+    margin-bottom: 3px;
+
+    color: #111111;
+}
+
+
+.notice-content p {
+    font-size: var(--notice-text-size);
+
+    font-weight: 400;
+
+    line-height: 1.3;
+
+    color: #111111;
+}
+
+
+/* ========================================
+   NÚT TÌM HIỂU THÊM
+======================================== */
+
+.learn-more {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 5px;
+
+    margin-top: 15px;
+
+    min-height: 24px;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    color: #000000;
+}
+
+
+.learn-more svg {
+    width: 14px;
+
+    height: 14px;
+
+    fill: none;
+
+    stroke: currentColor;
+
+    stroke-width: 1.8;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+}
+
+
+/* ========================================
+   TIÊU ĐỀ DANH SÁCH
+======================================== */
+
+.network-label {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 8px;
+
+    width: 100%;
+
+    margin-top: 24px;
+
+    margin-bottom: 10px;
+
+    font-size: 12px;
+
+    line-height: 1.4;
+
+    color: var(--muted-color);
+}
+
+
+.network-label span:last-child {
+    text-align: right;
+}
+
+
+/* ========================================
+   DANH SÁCH MẠNG LƯỚI
+======================================== */
+
+.network-list {
+    display: flex;
+
+    flex-direction: column;
+
+    width: 100%;
+}
+
+
+/* ========================================
+   TỪNG DÒNG MẠNG
+======================================== */
+
+.network-item {
+    display: flex;
+
+    align-items: center;
+
+    width: 100%;
+
+    min-height: var(--network-row-height);
+
+    gap: var(--network-gap);
+
+    padding: 10px 0;
+
+    text-align: left;
+
+    background: #ffffff;
+
+    transition: background-color 0.15s ease;
+}
+
+
+.network-item:active {
+    background: #f5f5f5;
+}
+
+
+.network-item:focus-visible {
+    outline: 2px solid #777777;
+
+    outline-offset: 2px;
+
+    border-radius: 8px;
+}
+
+
+/* ========================================
+   KHUNG CHỨA LOGO
+======================================== */
+
+.network-icon {
+    width: var(--network-icon-size);
+
+    height: var(--network-icon-size);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-shrink: 0;
+}
+
+
+/* ========================================
+   HÌNH ẢNH LOGO
+======================================== */
+
+.network-icon img {
+    display: block;
+
+    width: 120%;
+    height: 121%;
+    margin-top: -13px;
+
+    object-fit: contain;
+
+    transform: scale(var(--network-icon-scale));
+
+    transform-origin: center;
+}
+
+
+/* ========================================
+   TÊN MẠNG
+======================================== */
+
+.network-name {
+    flex: 1;
+
+    min-width: 0;
+}
+
+
+.network-name h3 {
+font-size: var(--network-name-size);
+    font-weight: 500;
+    line-height: 1.3;
+    margin-top: -13px;
+    margin-left: -3px;
+    font-size: 17px;
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   THỜI GIAN VÀ SỐ TIỀN TỐI THIỂU
+======================================== */
+
+.network-detail {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-end;
+
+    justify-content: center;
+
+    gap: 4px;
+
+    flex-shrink: 0;
+
+    text-align: right;
+
+    white-space: nowrap;
+}
+
+
+.network-detail strong {
+    font-size: var(--network-time-size);
+
+    font-weight: 500;
+
+    line-height: 1.3;
+
+    color: #000000;
+}
+
+
+.network-detail span {
+    font-size: var(--network-min-size);
+
+    font-weight: 400;
+
+    line-height: 1.3;
+
+    color: var(--muted-color);
+}
+
+
+/* ========================================
+   MODAL THÔNG BÁO
+======================================== */
+
+.network-modal {
+    width: calc(100% - 48px);
+
+    max-width: 360px;
+
+    margin: auto;
+
+    padding: 24px;
+
+    border: none;
+
+    border-radius: 18px;
+
+    background: #ffffff;
+
+    color: #111111;
+}
+
+
+.network-modal::backdrop {
+    background: rgba(0, 0, 0, 0.4);
+}
+
+
+.network-modal h2 {
+    font-size: 19px;
+
+    font-weight: 600;
+
+    margin-bottom: 12px;
+}
+
+
+.network-modal p {
+    font-size: 14px;
+
+    line-height: 1.5;
+
+    color: #666666;
+}
+
+
+.modal-close {
+    width: 100%;
+
+    height: 44px;
+
+    margin-top: 24px;
+
+    background: #000000;
+
+    color: #ffffff;
+
+    border-radius: 30px;
+
+    font-size: 15px;
+
+    font-weight: 500;
+}
+
+
+/* ========================================
+   RESPONSIVE IPHONE 14 PRO MAX
+======================================== */
+
+@media screen and (max-width: 430px) {
+
+    html,
+    body {
+        background: #ffffff;
+    }
+
+    .phone {
+        max-width: 100%;
+    }
+
+}
+
+
+/* ========================================
+   RESPONSIVE ĐIỆN THOẠI NHỎ
+======================================== */
+
+@media screen and (max-width: 390px) {
+
+    :root {
+        --page-padding: 20px;
+
+        --network-icon-size: 27px;
+
+        --network-name-size: 14px;
+
+        --network-time-size: 14px;
+
+        --network-min-size: 11px;
+
+        --network-gap: 10px;
+
+        --network-row-height: 65px;
+    }
+
+}
+
+/* KHUNG USD */
+
+#currency {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+
+    padding: 0;
+    margin: 0;
+}
+
+
+/* CHỮ USD */
+
+.currency-text {
+    font-size: 17px;
+    font-weight: 400;
+
+    color: #000000;
+}
+
+
+/* KHUNG CỐ ĐỊNH MŨI TÊN */
+
+.currency-icon {
+    width: 10px;
+    height: 10px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+}
+
+
+/* HÌNH ẢNH MŨI TÊN */
+
+.currency-img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: contain;
+
+    transform: translate(0px, 0px) scale(1);
+
+    transform-origin: center;
+}
+/* KHUNG USD */
+
+#currency {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+
+    padding: 0;
+    margin: 0;
+}
+
+
+/* CHỮ USD */
+
+.currency-text {
+    font-size: 17px;
+    font-weight: 400;
+
+    color: #000000;
+}
+
+
+/* KHUNG CỐ ĐỊNH MŨI TÊN */
+
+.currency-icon {
+    width: 10px;
+    height: 10px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+}
+
+
+/* HÌNH ẢNH MŨI TÊN */
+
+.currency-img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: contain;
+
+    transform: translate(0px, 0px) scale(1);
+
+    transform-origin: center;
+}
