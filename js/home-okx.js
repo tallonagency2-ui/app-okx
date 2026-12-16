@@ -51,7 +51,7 @@ const coins = [
         name: 'BTC',
         img: '../img/btc.png',
         volume: '$171,43 Tr',
-        price: '59.233,2',
+        price: '42.751,34',
         usd: '$59.182,26',
         change: '-0,24%'
     },
@@ -61,7 +61,7 @@ const coins = [
         name: 'ETH',
         img: '../img/eth.png',
         volume: '$318,26 Tr',
-        price: '1.641,74',
+        price: '1.377,59',
         usd: '$1.640,33',
         change: '-0,35%'
     },
