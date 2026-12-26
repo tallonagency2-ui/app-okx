@@ -51,7 +51,7 @@ const coins = [
         name: 'BTC',
         img: '../img/btc.png',
         volume: '$171,43 Tr',
-        price: '48.880,24',
+        price: '49.378,67',
         usd: '$59.182,26',
         change: '-0,24%'
     },
