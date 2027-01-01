@@ -51,7 +51,7 @@ const coins = [
         name: 'BTC',
         img: '../img/btc.png',
         volume: '$171,43 Tr',
-        price: '48.563,36',
+        price: '48.943,09',
         usd: '$59.182,26',
         change: '-0,24%'
     },
@@ -61,7 +61,7 @@ const coins = [
         name: 'ETH',
         img: '../img/eth.png',
         volume: '$318,26 Tr',
-        price: '1.541,64',
+        price: '1.614,69',
         usd: '$1.640,33',
         change: '-0,35%'
     },
@@ -71,7 +71,7 @@ const coins = [
         name: 'OKX',
         img: '../img/okx.png',
         volume: '$3,12 Tr',
-        price: '82,41',
+        price: '49,41',
         usd: '$82,3391',
         change: '-0,43%'
     },
